@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Chốt trước khi tạo ứng viên v1: `min_net_gain = 4` (+10 pp trên 40 tác vụ val để mức tăng đủ rõ), `max_broken = 2` (tránh tăng ròng che giấu hồi quy trên bài vốn đang đạt), `max_protected_broken = 0` và `max_critical = 0` (không chấp nhận làm hỏng tác vụ trọng yếu hoặc lỗi thực thi nghiêm trọng), `max_token_increase_pct = 20` (chống nhồi context dài), `require_significance = false` với `alpha = 0.10` (luôn báo cáo McNemar p và CI 90 % nhưng không loại cứng do mẫu val n = 40 còn nhỏ), `smoke_required = 3` (3/3 smoke trước khi đổi ACTIVE). |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
