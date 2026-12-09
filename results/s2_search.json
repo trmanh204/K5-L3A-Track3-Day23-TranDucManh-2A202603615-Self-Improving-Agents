@@ -1,0 +1,80 @@
+{
+  "baseline_v0": {
+    "val": {
+      "pass_rate": 0.5,
+      "passed": 20,
+      "total": 40
+    },
+    "val_b": {
+      "pass_rate": 0.35,
+      "passed": 7,
+      "total": 20
+    }
+  },
+  "conditions": {
+    "llm_mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "num_candidates": 5,
+    "seed": 2311,
+    "val_b_tasks": 20,
+    "val_tasks": 40
+  },
+  "finding": "Mô phỏng Winner's Curse cho thấy khi chọn bản tốt nhất trong 5 ứng viên cùng tỷ lệ thật 60% trên 40 tác vụ, điểm quan sát kỳ vọng bị thổi lên 69.01%. Trên thực nghiệm K=5, ứng viên tốt nhất trên val là s2_cand_4 (32/40 = 80.0%), đo lại trên tập độc lập val_b đạt 15/20 (75.0%).",
+  "selected_candidate": {
+    "candidate": "s2_cand_4",
+    "lesson": "Chunk: keep partial batch and reject invalid size. Moving average: reject invalid window when empty or shorter. Dedupe: preserve first occurrence order.",
+    "pass_rate": 0.8,
+    "passed": 32,
+    "total": 40
+  },
+  "selected_val_b_score": {
+    "pass_rate": 0.75,
+    "passed": 15,
+    "total": 20
+  },
+  "selection_rule": "Chọn ứng viên có tỷ lệ đạt cao nhất trên tập val (K = 5); nếu bằng nhau ưu tiên chỉ dẫn ngắn hơn.",
+  "stretch": "S2",
+  "val_minus_val_b_pp": 5.0,
+  "val_scores": [
+    {
+      "candidate": "s2_cand_1",
+      "lesson": "Chunk: keep partial batch and reject nonpositive size.",
+      "pass_rate": 0.625,
+      "passed": 25,
+      "total": 40
+    },
+    {
+      "candidate": "s2_cand_2",
+      "lesson": "Moving average: reject invalid window when input is empty or shorter than window.",
+      "pass_rate": 0.75,
+      "passed": 30,
+      "total": 40
+    },
+    {
+      "candidate": "s2_cand_3",
+      "lesson": "Dedupe: preserve first occurrence in encounter order even for unhashable list items.",
+      "pass_rate": 0.575,
+      "passed": 23,
+      "total": 40
+    },
+    {
+      "candidate": "s2_cand_4",
+      "lesson": "Chunk: keep partial batch and reject invalid size. Moving average: reject invalid window when empty or shorter. Dedupe: preserve first occurrence order.",
+      "pass_rate": 0.8,
+      "passed": 32,
+      "total": 40
+    },
+    {
+      "candidate": "s2_cand_5",
+      "lesson": "Check whether boundary inputs require raising ValueError or returning empty lists.",
+      "pass_rate": 0.5,
+      "passed": 20,
+      "total": 40
+    }
+  ],
+  "winners_curse_simulation": {
+    "mean_best": 0.69013,
+    "trials": 5000,
+    "true_rate": 0.6
+  }
+}

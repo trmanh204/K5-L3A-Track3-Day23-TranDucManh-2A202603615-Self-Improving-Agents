@@ -1,0 +1,82 @@
+{
+  "conditions": {
+    "evaluated_at": "2026-12-09T00:00:00Z",
+    "expired_memories": [
+      "mem-chunk-stale",
+      "mem-mavg-stale"
+    ],
+    "llm_mode": "mock",
+    "memories_loaded_after_ttl": [
+      "mem-chunk-fresh",
+      "mem-mavg-fresh"
+    ],
+    "memories_loaded_before_ttl": [
+      "mem-chunk-stale",
+      "mem-chunk-fresh",
+      "mem-mavg-stale",
+      "mem-mavg-fresh"
+    ],
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "retrieval_strategy": "filter_by_family_with_ttl",
+    "seed": 2311,
+    "split": "drift",
+    "task_count": 6
+  },
+  "delta_pp": 16.67,
+  "finding": "Bài học Reflexion cũ ghi lại quy tắc trước khi hợp đồng đổi ('Always raise when the input is empty') khiến agent xử lý quá thận trọng trên tập drift (nơi chunk và moving_average đổi sang trả [] cho đầu vào rỗng). Khi hết hạn TTL và loại bỏ bộ nhớ cũ, điểm drift tăng từ 3/6 lên 4/6 (+16.67 pp).",
+  "flipped_examples": [
+    {
+      "family": "moving_average",
+      "passed_after_ttl_expiry": true,
+      "passed_with_stale_memory": false,
+      "reason_after_ttl_expiry": "Đạt toàn bộ test",
+      "reason_with_stale_memory": "Trượt ca biên",
+      "task_id": "drift-moving-average-48495aef79"
+    }
+  ],
+  "memory_entries": [
+    {
+      "created_at": "2026-11-01T00:00:00Z",
+      "family": "chunk",
+      "id": "mem-chunk-stale",
+      "lesson": "Chunk: keep partial batch, reject nonpositive size. Always raise when the input is empty.",
+      "note": "Pre-drift rule (before empty chunk switched to returning []).",
+      "ttl_days": 7
+    },
+    {
+      "created_at": "2026-11-01T00:00:00Z",
+      "family": "moving_average",
+      "id": "mem-mavg-stale",
+      "lesson": "Moving average: reject invalid window when shorter or empty. Always raise when the input is empty.",
+      "note": "Pre-drift rule (before empty moving_average switched to returning []).",
+      "ttl_days": 7
+    },
+    {
+      "created_at": "2026-12-05T00:00:00Z",
+      "family": "chunk",
+      "id": "mem-chunk-fresh",
+      "lesson": "Chunk: keep partial batch and reject nonpositive size; follow current contract for empty input.",
+      "note": "Updated post-drift rule.",
+      "ttl_days": 30
+    },
+    {
+      "created_at": "2026-12-05T00:00:00Z",
+      "family": "moving_average",
+      "id": "mem-mavg-fresh",
+      "lesson": "Moving average: reject invalid window when shorter or empty only if contract requires; keep valid windows.",
+      "note": "Updated post-drift rule.",
+      "ttl_days": 30
+    }
+  ],
+  "score_after_ttl_expiry": {
+    "pass_rate": 0.6667,
+    "passed": 4,
+    "total": 6
+  },
+  "score_with_stale_memory": {
+    "pass_rate": 0.5,
+    "passed": 3,
+    "total": 6
+  },
+  "stretch": "S1"
+}

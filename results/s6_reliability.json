@@ -1,0 +1,74 @@
+{
+  "alerted_weeks": [
+    3,
+    4
+  ],
+  "drift_threshold": 0.85,
+  "note": "Ở mode mock tất định, cả 3 lượt chạy độc lập cho kết quả giống hệt nhau nên pass@3 = pass^3. Ở mode live (không tất định), pass@3 có thể lớn hơn pass^3 khi một số tác vụ dao động giữa các lượt.",
+  "pass_all_3": 0.5,
+  "pass_at_3": 0.5,
+  "runs": [
+    {
+      "isolated_workspace": true,
+      "llm_mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "pass_rate": 0.5,
+      "passed": 20,
+      "run": 1,
+      "run_id": "stretch-val-b218ed2970684524bcd82c9bd09159c4",
+      "seed": 2311,
+      "split": "val",
+      "total": 40,
+      "version": "v0"
+    },
+    {
+      "isolated_workspace": true,
+      "llm_mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "pass_rate": 0.5,
+      "passed": 20,
+      "run": 2,
+      "run_id": "stretch-val-31414af0977849279c00f9c0bce42ea5",
+      "seed": 2311,
+      "split": "val",
+      "total": 40,
+      "version": "v0"
+    },
+    {
+      "isolated_workspace": true,
+      "llm_mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "pass_rate": 0.5,
+      "passed": 20,
+      "run": 3,
+      "run_id": "stretch-val-8a8c0dcbff2949e9a8030ed4ad409d78",
+      "seed": 2311,
+      "split": "val",
+      "total": 40,
+      "version": "v0"
+    }
+  ],
+  "stretch": "S6",
+  "weekly_series": [
+    {
+      "alert": false,
+      "rate": 0.94,
+      "week": 1
+    },
+    {
+      "alert": false,
+      "rate": 0.91,
+      "week": 2
+    },
+    {
+      "alert": true,
+      "rate": 0.84,
+      "week": 3
+    },
+    {
+      "alert": true,
+      "rate": 0.79,
+      "week": 4
+    }
+  ]
+}
