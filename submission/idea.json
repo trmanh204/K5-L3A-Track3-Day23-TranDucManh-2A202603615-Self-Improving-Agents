@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Prompt v0 thiếu quy tắc kiểm tra biên cho hai họ hàm cắt đoạn/cửa sổ (chunk và moving_average), khiến agent qua test công khai nhưng không ném ValueError khi gặp đầu vào rỗng hoặc kích thước/cửa sổ không hợp lệ.",
+  "lesson": "For chunk functions, keep the final partial batch and raise ValueError on empty items or nonpositive size. For moving_average functions, raise ValueError when window <= 0 or window > len(items), including empty input.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 15.0,
+  "predicted_token_change_pct": 8.0
 }
